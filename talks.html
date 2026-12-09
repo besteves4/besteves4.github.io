@@ -8,22 +8,101 @@ body_attr: >-
 ---
 
 {% assign talks_by_year = site.talks | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
+{% assign first_year = talks_by_year | last %}
+
+{%- comment -%}
+  Numbers for the summary at the top of the page: talks given online, and the countries of
+  the other talks (the last part of the location, e.g. "Leuven, Belgium" -> "Belgium").
+{%- endcomment -%}
+{%- assign countries = "" | split: "" -%}
+{%- assign online = 0 -%}
+{%- for talk in site.talks -%}
+    {%- assign location = talk.location | strip -%}
+    {%- assign location_lower = location | downcase -%}
+    {%- if location_lower == "online" -%}
+        {%- assign online = online | plus: 1 -%}
+    {%- elsif location != "" -%}
+        {%- assign country = location | split: "," | last | strip -%}
+        {%- assign countries = countries | push: country -%}
+    {%- endif -%}
+{%- endfor -%}
+{%- assign countries = countries | uniq -%}
+
+{%- comment -%}
+  Topics for the filter: the keywords of all talks, matched without regard to case.
+  Each entry is "<99 minus number of talks>|<slug>|<keyword>", so sorting puts the most used topics first.
+  A keyword is written as in the oldest talk that uses it.
+{%- endcomment -%}
+{%- assign topic_slugs = "" | split: "" -%}
+{%- assign topic_names = "" | split: "" -%}
+{%- assign talks_oldest_first = site.talks | sort: "date" -%}
+{%- for talk in talks_oldest_first -%}
+    {%- if talk.keywords.first -%}
+        {%- assign keywords = talk.keywords -%}
+    {%- else -%}
+        {%- assign keywords = talk.keywords | split: "," -%}
+    {%- endif -%}
+    {%- for keyword in keywords -%}
+        {%- assign name = keyword | strip -%}
+        {%- if name != "" -%}
+            {%- assign slug = name | slugify -%}
+            {%- assign topic_slugs = topic_slugs | push: slug -%}
+            {%- assign topic_names = topic_names | push: name -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endfor -%}
+{%- assign topics = "" | split: "" -%}
+{%- assign unique_slugs = topic_slugs | uniq -%}
+{%- for slug in unique_slugs -%}
+    {%- assign count = topic_slugs | where_exp: "s", "s == slug" | size -%}
+    {%- for s in topic_slugs -%}
+        {%- if s == slug -%}{%- assign name = topic_names[forloop.index0] -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign rank = 99 | minus: count -%}
+    {%- assign entry = rank | append: "|" | append: slug | append: "|" | append: name -%}
+    {%- assign topics = topics | push: entry -%}
+{%- endfor -%}
+{%- assign topics = topics | sort -%}
 
 <div class="resume-layout mb-5">
 
-    <main class="resume-main">
+    <main class="talks-main">
+        <header class="talks-intro">
+            <h1 class="talks-title">Talks</h1>
+            <p class="talks-summary">
+                {{ site.talks.size }} {% if site.talks.size == 1 %}talk{% else %}talks{% endif %} since {{ first_year.name }},
+                given in {{ countries.size }} {% if countries.size == 1 %}country{% else %}countries{% endif %}{% if online > 0 %} and online{% endif %}.
+                Select a talk to open its slides.
+            </p>
+
+            {%- comment -%} Topics used by at least two talks; shown once talks.js has started {%- endcomment -%}
+            <nav class="talks-topics" aria-label="Filter the talks by topic" hidden>
+                <span class="talks-topics-label">Filter by topic</span>
+                {%- for entry in topics -%}
+                    {%- assign parts = entry | split: "|" -%}
+                    {%- assign count = 99 | minus: parts[0] -%}
+                    {%- if count >= 2 %}
+                <a class="talks-topic" href="?topic={{ parts[1] }}" data-topic="{{ parts[1] }}">{{ parts[2] }}<span class="talks-topic-count">{{ count }}</span></a>
+                    {%- endif -%}
+                {%- endfor %}
+            </nav>
+            <p class="talks-filter-status" role="status"></p>
+        </header>
+
         {% for year in talks_by_year %}
-        {% assign num_papers = year.items | size %}
-        <section id="year-{{ year.name }}">
-        <h3>{{ year.name }}</h3>
-        <div class="my-0 p-0 bg-white shadow-sm rounded-sm">
-            {% for item in year.items %}
-                {% include widgets/talk_item.html item=item hide_bottom_border=forloop.last first=forloop.first last=forloop.last %}
-            {% endfor %}
-        </div>
+        <section id="year-{{ year.name }}" class="talks-year">
+            <h2 class="talks-year-title">
+                {{ year.name }}
+                <span class="talks-year-count">{{ year.size }} {% if year.size == 1 %}talk{% else %}talks{% endif %}</span>
+            </h2>
+            <ol class="talks-grid">
+                {% for item in year.items %}
+                    {% include widgets/talk_item.html item=item %}
+                {% endfor %}
+            </ol>
         </section>
         {% endfor %}
-     </main>
+    </main>
 
     <aside class="resume-nav">
         <nav id="resume-nav">
@@ -34,3 +113,5 @@ body_attr: >-
     </aside>
 
 </div>
+
+<script defer src="{{ '/assets/js/talks.js' | relative_url }}"></script>

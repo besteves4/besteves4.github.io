@@ -1,59 +1,122 @@
-{% assign item = include.item %}
-<div class="d-none d-md-block">
-    <div class="row g-0 align-items-center {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray">
-        <div class="col-md-3 col-xl-2 mb-md-0 p-md-3 d-flex justify-content-center align-items-center publication-image">
-            {%- if item.cover -%}
-            <img
-                data-src="{{ item.cover | relative_url }}"
-                alt="{{ item.title }}"
-                class="lazy rounded-sm publication-cover"
-                src="{{ '/assets/images/empty_300x200.png' | relative_url }}"
-                data-bs-toggle="tooltip"
-                data-bs-placement="top"
-                title="{{ item.cover_caption }}">
-            {%- else -%}
-            <svg class="bubble-visual-hash lazy publication-cover" data-bubble-visual-hash="{{ item.id }}" viewBox="0 0 300 200"></svg>
+{%- comment -%}
+  One talk on the talks page (talks.html), drawn as the title slide of its deck.
+  The slide opens the slides; the caption below it names the event and the co-speakers.
+
+  Front matter of a talk (_talks/<year>/<name>.md):
+
+    title: "Paving the way from privacy to trust"
+    type: Keynote                   # optional label on the slide (Keynote, Panel, Invited talk, ...);
+                                    # a keynote is drawn as a magenta slide, a panel has an orange sheet behind it
+    slides: https://w3id.org/...    # the slide opens this link
+    date: 2025-07-10                # a plain date, so the day shown never shifts with the time zone
+    event: "Linked Data in Architecture and Construction (LDAC) 2025"
+    event_url: https://...          # optional; the event name links to it
+    location: 'Porto, Portugal'     # "City, Country", or 'Online'
+    keywords: Usage control, ODRL   # optional, comma-separated; shown under the event and used by the topic filter
+    authors:                        # co-speakers are listed after "with"; names come from _data/authors.yml
+      - Beatriz Esteves
+    related_publications:           # optional: papers presented in the talk, by file name in _publications
+      - 2025-policy-engine          # (without the year folder and ".md", as for blog posts)
+    links:                          # optional extra links shown under the event (e.g. a recording)
+      Recording: https://...
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- assign type_lower = item.type | downcase -%}
+{%- assign event_url = item.event_url | strip -%}
+{%- assign location = item.location | strip -%}
+{%- assign slide_class = "talk-slide" -%}
+{%- if type_lower contains "keynote" -%}
+    {%- assign slide_class = "talk-slide is-keynote" -%}
+{%- elsif type_lower contains "panel" -%}
+    {%- assign slide_class = "talk-slide is-panel" -%}
+{%- endif -%}
+
+{%- comment -%} Co-speakers: everyone in `authors` except the owner of the site (bold in _data/authors.yml) {%- endcomment -%}
+{%- assign speakers = "" | split: "" -%}
+{%- for _key in item.authors -%}
+    {%- assign key = _key | remove: "*" | remove: "#" | strip -%}
+    {%- assign info = site.data.authors[key] -%}
+    {%- unless info.bold == true -%}
+        {%- assign speakers = speakers | push: key -%}
+    {%- endunless -%}
+{%- endfor -%}
+
+{%- comment -%} Topics: the keywords, as a comma-separated text or a YAML list {%- endcomment -%}
+{%- if item.keywords.first -%}
+    {%- assign keywords = item.keywords -%}
+{%- else -%}
+    {%- assign keywords = item.keywords | split: "," -%}
+{%- endif -%}
+{%- assign topic_slugs = "" -%}
+{%- for keyword in keywords -%}
+    {%- assign slug = keyword | strip | slugify -%}
+    {%- if slug != "" -%}{%- assign topic_slugs = topic_slugs | append: " " | append: slug -%}{%- endif -%}
+{%- endfor -%}
+{%- assign topic_slugs = topic_slugs | strip %}
+
+<li class="talk"{% if topic_slugs != "" %} data-topics="{{ topic_slugs }}"{% endif %}>
+    {% if item.slides %}<a class="{{ slide_class }}" href="{{ item.slides }}" target="_blank" rel="noopener">{% else %}<div class="{{ slide_class }}">{% endif %}
+        {%- if item.type %}
+        <span class="talk-slide-type">{% if type_lower contains 'keynote' %}<i class="fa-solid fa-star" aria-hidden="true"></i>{% endif %}{{ item.type }}</span>
+        {%- endif %}
+        <h3 class="talk-slide-title">{{ item.title }}</h3>
+        <span class="talk-slide-footer">
+            <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%-d %B %Y" }}</time>
+            {%- if location != "" %}
+            <span class="talk-slide-place">{{ location }}</span>
+            {%- endif %}
+        </span>
+    {% if item.slides %}</a>{% else %}</div>{% endif %}
+
+    <div class="talk-caption">
+        {%- if item.event %}
+        <p class="talk-event">{% if event_url != "" %}<a href="{{ event_url }}" target="_blank" rel="noopener">{{ item.event }}</a>{% else %}{{ item.event }}{% endif %}</p>
+        {%- endif %}
+
+        {%- if speakers.size > 0 %}
+        <p class="talk-with">with
+            {%- for key in speakers -%}
+                {%- assign info = site.data.authors[key] -%}
+                {%- assign name = info.name | default: key %}
+            {% if info.url %}<a href="{{ info.url }}" target="_blank" rel="noopener">{{ name }}</a>{% else %}{{ name }}{% endif %}{% if forloop.rindex == 2 %} and{% elsif forloop.rindex > 2 %},{% endif %}
+            {%- endfor %}
+        </p>
+        {%- endif %}
+
+        {%- for slug in item.related_publications -%}
+            {%- assign pub = site.publications | where: "slug", slug | first -%}
+            {%- if pub -%}
+                {%- comment -%} links to the open version of the paper when there is one {%- endcomment -%}
+                {%- assign pub_url = pub.links["Open-Access"] | default: pub.links["Preprint"] | default: pub.links["Proceedings"] -%}
+                {%- unless pub_url -%}
+                    {%- for link in pub.links limit: 1 -%}{%- assign pub_url = link[1] -%}{%- endfor -%}
+                {%- endunless -%}
+                {%- if pub_url.url -%}{%- assign pub_url = pub_url.url -%}{%- endif %}
+        <p class="talk-paper"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> {% if pub_url %}<a href="{{ pub_url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</p>
             {%- endif -%}
-        </div>
-        <div class="col-md-9 col-xl-10 p-3 ps-md-0">
-            <h5 class="mt-0 mb-1 font-weight-normal"><a target="_blank" href="{{ item.slides }}">{{ item.title }}</a></h5>
-            <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
-            <p class="mt-0 mb-0 small"><a target="_blank" href="{{ item.event_url }}"><i>{{ item.event }}</i></a>, {{ item.location }}</p>
-            
-            <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                {% for link in item.links %}
-                {% if link[1].url %}
-                <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>
-                {% else %}
-                <a target="_blank" href="{{ link[1] }}">[{{ link[0] }}]</a>
-                {% endif %}
-                {% endfor %}
-            </p>
+        {%- endfor -%}
 
-        </div>
+        {%- if item.links %}
+        <p class="talk-links">
+            {%- for link in item.links -%}
+                {%- if link[1].url %}
+            <a href="{{ link[1].url }}" target="{{ link[1].target | default: '_blank' }}" rel="noopener">{{ link[0] }}</a>
+                {%- else %}
+            <a href="{{ link[1] }}" target="_blank" rel="noopener">{{ link[0] }}</a>
+                {%- endif -%}
+            {%- endfor %}
+        </p>
+        {%- endif %}
+
+        {%- if topic_slugs != "" %}
+        <p class="talk-topics"><i class="fa-solid fa-tag" aria-hidden="true"></i><span class="visually-hidden">Topics:</span>
+            {%- for keyword in keywords -%}
+                {%- assign name = keyword | strip -%}
+                {%- if name != "" %}
+            <a href="?topic={{ name | slugify }}" data-topic="{{ name | slugify }}">{{ name }}</a>{% unless forloop.last %},{% endunless %}
+                {%- endif -%}
+            {%- endfor %}
+        </p>
+        {%- endif %}
     </div>
-</div>
-
-<div class="row g-0 d-md-none {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray {% if include.first %}rounded-top{% endif %} {% if include.last %}rounded-bottom{% endif %} {% if item.cover %}lazy{% endif %}" data-src="{{ item.cover | relative_url }}">
-    <div class="w-100" style="background-color: rgba(255,255,255,0.9);">
-        <div class="d-flex align-items-start flex-column py-3 px-4">
-            <div class="mb-auto"></div>
-            <div>
-                <h5 class="mt-0 mb-1 font-weight-normal"><a target="_blank" href="{{ item.slides }}">{{ item.title }}</a></h5>
-                <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
-                <p class="mt-0 mb-0 small"><a target="_blank" href="{{ item.event_url }}"><i>{{ item.event }}</i></a>, {{ item.location }}</p>
-                
-                <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                    {% for link in item.links %}
-                    {% if link[1].url %}
-                    <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>
-                    {% else %}
-                    <a target="_blank" href="{{ link[1] }}">[{{ link[0] }}]</a>
-                    {% endif %}
-                    {% endfor %}
-                </p>
-            </div>
-        </div>
-    </div>
-
-</div>
+</li>

@@ -1128,3 +1128,357 @@ a:hover {
         text-align: left;
     }
 }
+
+/* =========================================================
+   Talks (talks.html, _includes/widgets/talk_item.html)
+   Each talk is drawn as the title slide of its deck: the slide
+   opens the slides, the caption below names the event.
+   >= 768px  two slides per row
+   <  768px  one slide per row
+   ========================================================= */
+
+.talks-main {
+    min-width: 0;
+}
+
+.talks-intro {
+    margin: 1.75rem 0 2.5rem;
+}
+
+.talks-title {
+    margin: 0 0 .5rem;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #1f2328;
+}
+
+.talks-summary {
+    max-width: 40rem;
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #495057;
+}
+
+.talks-year-title {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    margin: .25rem 0 1.25rem;
+    font-size: 1.75rem;
+    color: var(--hero-color);
+}
+
+.talks-year-count {
+    font-size: .95rem;
+    font-weight: 400;
+    font-style: italic;
+    color: #6c757d;
+}
+
+.talks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.talk {
+    min-width: 0;
+}
+
+/* Slides side by side share one height, so a long title never leaves its neighbour shorter */
+@supports (grid-template-rows: subgrid) {
+    .talk {
+        display: grid;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+    }
+}
+
+/* --- The title slide; the sheet peeking out behind it is the rest of the deck --- */
+.talk-slide {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    aspect-ratio: 16 / 9;          /* grows taller when a long title needs more room */
+    margin-right: 6px;             /* room for the sheet behind */
+    padding: 1.35rem 1.5rem 1rem;
+    overflow-wrap: break-word;
+    border: 1px solid rgba(0, 0, 0, .14);
+    border-radius: 4px;
+    background-color: #fff;
+    color: #1f2328;
+    box-shadow: 6px 6px 0 -1px #fff, 6px 6px 0 0 rgba(0, 0, 0, .14);
+    transition: border-color .2s;
+}
+
+a.talk-slide:hover,
+a.talk-slide:focus-visible {
+    border-color: var(--hero-color);
+    color: #1f2328;
+    opacity: 1;
+    text-decoration: none;
+}
+
+a.talk-slide:focus-visible {
+    outline: 3px solid rgba(197, 19, 80, .35);
+    outline-offset: 4px;
+}
+
+.talk-slide-type {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: .4rem;
+    margin-bottom: .75rem;
+    padding: .15rem .65rem;
+    border: 1px solid currentColor;
+    border-radius: 50rem;
+    font-size: .8rem;
+    line-height: 1.4;
+    color: var(--hero-color);
+}
+
+.talk-slide-type .fa-star {
+    font-size: .7rem;
+}
+
+.talk-slide-title {
+    margin: auto 0;                /* centred in the space above the footer */
+    padding-bottom: 1rem;
+    font-size: clamp(1.15rem, 1rem + .45vw, 1.4rem);
+    font-weight: 400;
+    line-height: 1.3;
+    text-wrap: balance;
+    transition: color .2s;
+}
+
+a.talk-slide:hover .talk-slide-title {
+    color: var(--hero-color);
+}
+
+.talk-slide-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .25rem 1rem;
+    padding-top: .6rem;
+    border-top: 1px solid rgba(0, 0, 0, .08);
+    font-size: .8rem;
+    color: #6c757d;
+}
+
+.talk-slide-place {
+    margin-left: auto;
+    text-align: right;
+}
+
+/* --- Keynote: a slide in the tagline colour, in front of a sheet in the navbar colour --- */
+.talk-slide.is-keynote {
+    border-color: var(--hero-color);
+    background-color: var(--hero-color);
+    color: #fff;
+    box-shadow: 6px 6px 0 -1px var(--navbar-color), 6px 6px 0 0 var(--navbar-color);
+}
+
+a.talk-slide.is-keynote:hover,
+a.talk-slide.is-keynote:focus-visible,
+a.talk-slide.is-keynote:hover .talk-slide-title {
+    border-color: var(--navbar-color);
+    color: #fff;
+}
+
+.talk-slide.is-keynote .talk-slide-type {
+    color: #fff;
+}
+
+.talk-slide.is-keynote .talk-slide-footer {
+    border-top-color: rgba(255, 255, 255, .35);
+    color: rgba(255, 255, 255, .9);
+}
+
+/* --- Panel: a white slide in front of a sheet in the navbar colour --- */
+.talk-slide.is-panel {
+    box-shadow: 6px 6px 0 0 var(--navbar-color);
+}
+
+/* --- Caption below the slide: event, co-speakers, related papers and links --- */
+.talk-caption {
+    margin-top: 1rem;
+    padding: 0 6px 2.5rem 0;       /* the bottom padding separates the rows of talks */
+    font-size: .9rem;
+    line-height: 1.5;
+    color: #495057;
+}
+
+.talk-caption p {
+    margin: 0;
+}
+
+.talk-caption p + p {
+    margin-top: .3rem;
+}
+
+.talk-event {
+    font-style: italic;
+}
+
+.talk-with,
+.talk-paper {
+    color: #6c757d;
+}
+
+.talk-paper .fa-file-lines {
+    margin-right: .2rem;
+}
+
+.talk-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+}
+
+/* --- Topics: the filter under the summary, and the keywords of each talk in its caption --- */
+.talks-topics {
+    position: relative;            /* talks.js measures the topics from here */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 1.25rem;
+}
+
+.talks-topics-label {
+    margin-right: .25rem;
+    font-size: .95rem;
+    font-style: italic;
+    color: #6c757d;
+}
+
+.talks-topic {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .4rem;
+    padding: .2rem .75rem;
+    border: 1px solid rgba(197, 19, 80, .3);
+    border-radius: 50rem;
+    background-color: #fff;
+    font-size: .85rem;
+    white-space: nowrap;
+    color: var(--hero-color);
+    transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.talks-topic:hover {
+    border-color: var(--hero-color);
+    color: var(--hero-color);
+    opacity: 1;
+    text-decoration: none;
+}
+
+.talks-topic[aria-current] {
+    border-color: var(--hero-color);
+    background-color: var(--hero-color);
+    color: #fff;
+}
+
+.talks-topic-count {
+    font-size: .75rem;
+    color: #6c757d;
+}
+
+.talks-topic[aria-current] .talks-topic-count {
+    color: rgba(255, 255, 255, .85);
+}
+
+.talks-filter-status {
+    margin: 1rem 0 0;
+    font-size: .95rem;
+    color: #495057;
+}
+
+.talks-filter-status:empty {
+    margin: 0;
+}
+
+.talk-topics {
+    color: #6c757d;
+}
+
+.talk-topics .fa-tag {
+    margin-right: .4rem;
+    font-size: .7rem;
+}
+
+.talk-topics a {
+    color: inherit;
+}
+
+.talk-topics a:hover,
+.talk-topics a[aria-current] {
+    color: var(--hero-color);
+    opacity: 1;
+}
+
+@media (max-width: 767.98px) {
+    .talks-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* the topics become one row to swipe through, like the year menu */
+    .talks-topics {
+        flex-wrap: nowrap;
+        margin-inline: calc(var(--bs-gutter-x, 1.5rem) * -.5);
+        padding: .1rem calc(var(--bs-gutter-x, 1.5rem) * .5);
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .talks-topics::-webkit-scrollbar {
+        display: none;
+    }
+
+    .talks-topics-label,
+    .talks-topic {
+        flex: 0 0 auto;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .talks-title {
+        font-size: 1.9rem;
+    }
+
+    .talks-summary {
+        font-size: 1rem;
+    }
+
+    .talks-intro {
+        margin: 1rem 0 2.25rem;
+    }
+
+    .talks-year-title {
+        font-size: 1.5rem;
+    }
+
+    .talk-caption {
+        padding-bottom: 2.25rem;
+    }
+
+    .talk-slide {
+        padding: 1.1rem 1.2rem .85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .talk-slide,
+    .talk-slide-title {
+        transition: none;
+    }
+}
