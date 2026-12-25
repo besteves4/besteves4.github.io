@@ -5,12 +5,12 @@ selected: false
 pub: "Information 14(7)"
 # pub_pre: "Submitted to "
 # pub_post: 'Under review.'
-pub_last: ' <span class="badge rounded-pill badge-publication bg-success">Journal</span>'
+type: Journal
 pub_date: "2023"
 
 abstract: >-
   This paper examines the shortcomings of current data management practices in protecting data subjects and explores the use of standardized, machine-readable policies to enhance transparency and accountability in decentralized personal data stores.
-keywords: data governance, digital age, transparency, personal data management, identity management
+keywords: Data governance, digital age, transparency, personal data management, identity management
 
 cover: /assets/images/pubs/2023/trust.png
 authors: # * for equal contribution # for corresponding author

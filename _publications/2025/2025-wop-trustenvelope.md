@@ -5,13 +5,13 @@ selected: false
 pub: "16th Workshop on Ontology Design and Patterns (WOP) co-located with the 24th International Semantic Web Conference (ISWC)"
 # pub_pre: "Submitted to "
 # pub_post: 'Under review.'
-pub_last: ' <span class="badge rounded-pill badge-publication bg-warning text-dark">Workshop</span>'
+type: Workshop
 pub_date: "2025"
 
 abstract: >-
   This paper argues that raw data exchange is costly and risky due to missing mechanisms for expressing data usage conditions, provenance, and lawful use constraints. It introduces the <a href="https://w3id.org/trustenvelope" target="_blank">Trust Envelope model</a>, which encapsulates data with contextual information about its history and intended use to reduce risk, incentivize compliant exchanges, and support controlled, trust-based data sharing.
 
-keywords: Policies, Trust Envelopes, Usage Control, Data Protection, Identity, Provenance, Linked Data
+keywords: Policies, Trust envelopes, Usage control, Data protection, Identity, Provenance, Linked Data
 
 cover: https://spec.knows.idlab.ugent.be/trustenvelope/latest/img/trust-envelopes-model.svg
 authors: # * for equal contribution # for corresponding author

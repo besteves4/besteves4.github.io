@@ -7,8 +7,9 @@
     {% for item in publications limit:include.limit %}
         {% include widgets/publication_item.html item=item first=false last=false %}    
     {% endfor %}
-    <h6 class="d-block p-3 mt-0" style="text-align: right;">
+    <h6 class="d-block p-3 mt-0 border-top border-gray" style="text-align: right;">
         <a href="{{ 'publications' | relative_url }}">All publications <i class="fas fa-angle-double-right"></i></a>
     </h6>
 </div>
+<script defer src="{{ '/assets/js/publications.js' | relative_url }}"></script>
 

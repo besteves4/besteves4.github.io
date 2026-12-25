@@ -6,12 +6,12 @@ selected: false
 pub: "14th Workshop on Ontology Design and Patterns (WOP 2023) co-located with the 22nd International Semantic Web Conference (ISWC 2023)"
 # pub_pre: "Submitted to "
 # pub_post: 'Under review.'
-pub_last: ' <span class="badge rounded-pill badge-publication bg-warning text-dark">Workshop</span>'
+type: Workshop
 #pub_date: "2023"
 
 abstract: >-
   This paper introduces <a href="https://w3id.org/plasma" target="_blank">PLASMA</a>, a metadata language designed to enhance transparency, accountability, and data governance in the <a href="https://solidproject.org/" target="_blank">Solid</a> ecosystem by providing a structured vocabulary and framework for managing entities, infrastructure, legal roles, policies, notices, and records.
-keywords: Solid, access control, policies, GDPR, regulatory compliance, ontology design patterns
+keywords: Solid, Access control, Policies, GDPR, regulatory compliance, ontology design patterns
 
 cover: /assets/images/pubs/2023/plasma.png
 authors: # * for equal contribution # for corresponding author

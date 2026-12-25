@@ -5,12 +5,12 @@ selected: false
 pub: "1st ODRL And Beyond: Practical Applications And Challenges For Policy-Based Access And Usage Control Workshop (OPAL) co-located with the 22nd Extended Semantic Web Conference (ESWC)"
 # pub_pre: "Submitted to "
 # pub_post: 'Under review.'
-pub_last: ' <span class="badge rounded-pill badge-publication bg-warning text-dark">Workshop</span>'
+type: Workshop
 pub_date: "2025"
 
 abstract: >-
   This article examines the challenges policy-based agents face in enabling trustworthy and interoperable data-sharing agreements on the Web, highlighting the need for formal, logic-based approaches to support (i) compliance checking, (ii) consistency checking, (iii) requirement checking, and (iv) negotiation in personal data exchanges.
-keywords: Policies, compliance checking, consistency checking, requirement checking, negotiation, autonomous agents
+keywords: Policies, compliance checking, consistency checking, requirement checking, Negotiation, autonomous agents
 
 cover: /assets/images/pubs/2025/negotiation.png
 authors: # * for equal contribution # for corresponding author

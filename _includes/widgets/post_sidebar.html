@@ -89,7 +89,7 @@
                     {%- else -%}
                     <span class="post-sidebar-item-title">{{ item.title }}</span>
                     {%- endif %}
-                    <span class="post-sidebar-item-meta">{{ item.pub_date }}{{ item.pub_last }}</span>
+                    <span class="post-sidebar-item-meta">{{ item.pub_date }}{{ item.pub_last }} {% include widgets/publication_type.html type=item.type %}</span>
                     {% if item.award %}<span class="post-sidebar-item-meta">{{ item.award }}</span>{% endif %}
                 </div>
             </li>

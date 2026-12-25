@@ -6,12 +6,12 @@ selected: true
 pub: "Extended Semantic Web Conference (ESWC)"
 # pub_pre: "Submitted to "
 # pub_post: 'Under review.'
-pub_last: ' <span class="badge rounded-pill badge-publication hero-badge">Conference</span>'
+type: Conference
 pub_date: "2025"
 
 abstract: >-
   This paper proposes a systematic approach to evaluating <a href="https://www.w3.org/TR/odrl-model/" target="_blank">ODRL</a> policies to enable meaningful negotiation over privacy preferences on the Web, introducing a Compliance Report Model, a test suite, and an ODRL Evaluator to support accurate, interoperable, and enforceable policy interpretations in line with regulatory requirements.
-keywords: Policy, ODRL, Usage Control
+keywords: Policies, ODRL, Usage control
 
 cover: https://spec.knows.idlab.ugent.be/force/latest/img/test-suite-cropped.jpg
 authors: # * for equal contribution # for corresponding author

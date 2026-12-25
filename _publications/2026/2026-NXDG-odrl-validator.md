@@ -5,7 +5,7 @@ selected: false
 pub: "3rd NeXt-generation Data Governance workshop (NXDG) co-located with the 22nd International Conference on Semantic Systems (SEMANTiCS) conference"
 # pub_pre: "Submitted to "
 # pub_post: 'Under review.'
-pub_last: ' <span class="badge rounded-pill badge-publication bg-warning text-dark">Workshop</span>'
+type: Workshop
 pub_date: "2026"
 
 abstract: >-

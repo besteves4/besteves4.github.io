@@ -7,7 +7,7 @@
 [] Add PKGs-Solid-DataSpaces review when there is a preprint
 [] Add Kush's paper when accepted
 [] Sosy risk publication needs a figure + official proceedings link
-[] SDS paper - add official proceedings link + update photo to not show the legenda
+[] SDS paper - add official proceedings link
 [] nxdg@semantics - add official proceedings link + slides
 [] Evolvable trust paper - arxiv needs to be fixed
 [] add semantics journal
@@ -30,9 +30,6 @@
 ## Awards
 
 ## Features
-[] Add keyword filtering to publications
 [] Add URIs to workshop/conference webpages to publications
 [] Add paper(s) associated with each talk
-[] CSS for mobile needs to be updated
 [] Add proper feature to search for posts tagged with the same topics (currently in archive.html)
-[] Select the correct badge depending of the type of paper (currently it is hardcoded in the .md files)

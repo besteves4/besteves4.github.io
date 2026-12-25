@@ -54,7 +54,7 @@
 {%- endfor -%}
 {%- assign topic_slugs = topic_slugs | strip %}
 
-<li class="talk"{% if topic_slugs != "" %} data-topics="{{ topic_slugs }}"{% endif %}>
+<li class="talk" data-filter-item{% if topic_slugs != "" %} data-topic="{{ topic_slugs }}"{% endif %}>
     {% if item.slides %}<a class="{{ slide_class }}" href="{{ item.slides }}" target="_blank" rel="noopener">{% else %}<div class="{{ slide_class }}">{% endif %}
         {%- if item.type %}
         <span class="talk-slide-type">{% if type_lower contains 'keynote' %}<i class="fa-solid fa-star" aria-hidden="true"></i>{% endif %}{{ item.type }}</span>
@@ -109,11 +109,11 @@
         {%- endif %}
 
         {%- if topic_slugs != "" %}
-        <p class="talk-topics"><i class="fa-solid fa-tag" aria-hidden="true"></i><span class="visually-hidden">Topics:</span>
+        <p class="topic-links"><i class="fa-solid fa-tag" aria-hidden="true"></i><span class="visually-hidden">Topics:</span>
             {%- for keyword in keywords -%}
                 {%- assign name = keyword | strip -%}
                 {%- if name != "" %}
-            <a href="?topic={{ name | slugify }}" data-topic="{{ name | slugify }}">{{ name }}</a>{% unless forloop.last %},{% endunless %}
+            <a href="?topic={{ name | slugify }}" data-filter="topic" data-value="{{ name | slugify }}">{{ name }}</a>{% unless forloop.last %},{% endunless %}
                 {%- endif -%}
             {%- endfor %}
         </p>

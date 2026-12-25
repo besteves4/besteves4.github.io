@@ -7,19 +7,69 @@ body_attr: >-
 ---
 
 {% assign pubs_by_year = site.publications | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
+{% assign first_year = pubs_by_year | last %}
+{% assign with_award = site.publications | where_exp: "item", "item.award" %}
+
+{%- comment -%} Types of paper for the filter: these first, in this order, then any other type; all theses are one filter {%- endcomment -%}
+{%- assign type_order = "Journal|Conference|Workshop|Demo|Poster|White Paper|Thesis" | split: "|" -%}
+{%- assign used_types = "" | split: "" -%}
+{%- for item in site.publications -%}
+    {%- if item.type contains "Thesis" -%}
+        {%- assign used_types = used_types | push: "Thesis" -%}
+    {%- elsif item.type -%}
+        {%- assign used_types = used_types | push: item.type -%}
+    {%- endif -%}
+{%- endfor -%}
+{%- assign used_types = used_types | uniq -%}
+{%- assign types = "" | split: "" -%}
+{%- for type in type_order -%}
+    {%- if used_types contains type -%}{%- assign types = types | push: type -%}{%- endif -%}
+{%- endfor -%}
+{%- for type in used_types -%}
+    {%- unless type_order contains type -%}{%- assign types = types | push: type -%}{%- endunless -%}
+{%- endfor -%}
 
 <div class="resume-layout mb-5">
 
-    <main class="resume-main">
+    <main class="pubs-main">
+        <header class="pubs-intro" data-filter-intro>
+            <h1 class="pubs-title">Publications</h1>
+            <!-- <p class="pubs-summary">
+                {{ site.publications.size }} publications since {{ first_year.name }}{% if with_award.size > 0 %}, {{ with_award.size }} of them with an award or a nomination{% endif %}.
+            </p> -->
+
+            {%- comment -%} Types, and topics used by at least four papers; shown once filter.js has started {%- endcomment -%}
+            <div class="filter-rows">
+                <nav class="filter-row" data-filter-row aria-label="Filter the publications by type" hidden>
+                    <span class="filter-row-label">Type</span>
+                    {%- for type in types -%}
+                        {%- if type == "Thesis" -%}
+                            {%- assign type_count = site.publications | where_exp: "item", "item.type contains 'Thesis'" | size -%}
+                        {%- else -%}
+                            {%- assign type_count = site.publications | where: "type", type | size -%}
+                        {%- endif %}
+                    <a class="filter-chip filter-chip-type filter-chip-{{ type | slugify }}" href="?type={{ type | slugify }}" data-filter="type" data-value="{{ type | slugify }}">{{ type }}<span class="filter-chip-count">{{ type_count }}</span></a>
+                    {%- endfor %}
+                </nav>
+                <nav class="filter-row" data-filter-row aria-label="Filter the publications by topic" hidden>
+                    <span class="filter-row-label">Topic</span>
+                    {% include widgets/filter_topics.html items=site.publications min=4 %}
+                </nav>
+            </div>
+            <p class="filter-status" data-filter-status data-singular="publication" data-plural="publications" role="status"></p>
+        </header>
+
         {% for year in pubs_by_year %}
-        {% assign num_papers = year.items | size %}
-        <section id="year-{{ year.name }}">
-        <h3>{{ year.name }}</h3>
-        <div class="my-0 p-0 bg-white shadow-sm rounded-sm">
-            {% for item in year.items %}
-                {% include widgets/publication_item.html item=item hide_bottom_border=forloop.last first=forloop.first last=forloop.last %}
-            {% endfor %}
-        </div>
+        <section id="year-{{ year.name }}" class="pubs-year" data-filter-section>
+            <h2 class="pubs-year-title">
+                {{ year.name }}
+                <span class="pubs-year-count" data-filter-count data-singular="publication" data-plural="publications">{{ year.size }} {% if year.size == 1 %}publication{% else %}publications{% endif %}</span>
+            </h2>
+            <div class="pubs-list">
+                {% for item in year.items %}
+                    {% include widgets/publication_item.html item=item %}
+                {% endfor %}
+            </div>
         </section>
         {% endfor %}
     </main>
@@ -33,3 +83,6 @@ body_attr: >-
     </aside>
 
 </div>
+
+<script defer src="{{ '/assets/js/filter.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/publications.js' | relative_url }}"></script>

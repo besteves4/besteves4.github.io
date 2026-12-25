@@ -1,0 +1,9 @@
+{%- comment -%}
+  The type of a paper as a small label: {% include widgets/publication_type.html type=item.type %}
+  Journal, Conference and Workshop have their own colours (see "Publications" in global.css), theses are dark,
+  any other type (Demo, Poster, White Paper, ...) is grey.
+{%- endcomment -%}
+{%- if include.type -%}
+{%- assign _type_slug = include.type | slugify -%}
+<span class="pub-type pub-type-{{ _type_slug }}{% if _type_slug contains 'thesis' %} pub-type-thesis{% endif %}">{{ include.type }}</span>
+{%- endif -%}

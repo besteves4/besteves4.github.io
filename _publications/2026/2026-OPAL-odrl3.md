@@ -5,12 +5,12 @@ selected: false
 pub: "2nd ODRL and beyond: practical applications and challenges for policy-based access and usage control (OPAL) co-located with the 23rd Extended Semantic Web Conference (ESWC)"
 # pub_pre: "Submitted to "
 # pub_post: 'Under review.'
-pub_last: ' <span class="badge rounded-pill badge-publication bg-warning text-dark">Workshop</span>'
+type: Workshop
 pub_date: "2026"
 
 abstract: >-
   Growing use of machine-readable policy systems for digital content and data governance highlights the need for robust, interoperable policy languages, yet <a href="https://www.w3.org/TR/odrl-model/" target="_blank">ODRL</a> 2.2 is limited by ambiguous concepts, a lack of formal semantics, and challenges in automated policy evaluation. Analysis of a music distribution use case identifies key conceptual and operational shortcomings and argues that future versions should adopt formal semantics, simplified abstractions, and standardized evaluation mechanisms to enable consistent, scalable, and interoperable policy evaluation.
-keywords: ODRL, digital rights, usage control, semantics, formalization
+keywords: ODRL, digital rights, Usage control, semantics, formalization
 
 cover: /assets/images/pubs/2026/odrl3.png
 authors: # * for equal contribution # for corresponding author

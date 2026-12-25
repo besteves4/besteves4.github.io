@@ -6,7 +6,7 @@ selected: false
 pub: "22nd International Conference on Semantic Systems (SEMANTiCS) conference"
 # pub_pre: "Submitted to "
 # pub_post: 'Under review.'
-pub_last: ' <span class="badge rounded-pill badge-publication bg-info text-dark">Demo</span>'
+type: Demo
 pub_date: "2026"
 
 abstract: >-

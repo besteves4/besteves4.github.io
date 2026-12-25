@@ -5,12 +5,12 @@ selected: false
 pub: "1st NeXt-generation Data Governance Workshop (NXDG) co-located with the 20th International Conference on Semantic Systems (SEMANTiCS)"
 # pub_pre: "Submitted to "
 # pub_post: 'Under review.'
-pub_last: ' <span class="badge rounded-pill badge-publication bg-warning text-dark">Workshop</span>'
+type: Workshop
 pub_date: "2024"
 
 abstract: >-
   This paper proposes a vision for semi-automated, policy-based personal data governance in Web browsers, using policy languages to manage cookies and laying the groundwork for broader Web-scale data control.
-keywords: Cookie, Browser, Data Terms of Use, ODRL, DPV, Negotiation, Data Governance, P3P, Do Not Track, Reasoning, Negotiation, Solid, Web, Agents
+keywords: Cookie, Browser, Data Terms of Use, ODRL, DPV, Negotiation, Data governance, P3P, Do Not Track, Reasoning, Solid, Web, Agents
 
 cover: /assets/images/pubs/2024/cookies.png
 authors: # * for equal contribution # for corresponding author

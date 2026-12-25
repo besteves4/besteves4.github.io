@@ -5,12 +5,12 @@ selected: false
 pub: "International Workshop on AI Approaches to the Complexity of Legal Systems (AICOL)"
 # pub_pre: "Submitted to "
 # pub_post: 'Under review.'
-pub_last: ' <span class="badge rounded-pill badge-publication bg-warning text-dark">Workshop</span>'
+type: Workshop
 pub_date: "2020"
 
 abstract: >-
   This paper presents a research project that uses decentralised Web and Semantic Web technologies to create services that enable better communication and negotiation of privacy terms between data subjects and controllers under the <a href="https://data.europa.eu/eli/reg/2016/679/oj" target="_blank">GDPR</a>, with a case study in healthcare and genomics.
-keywords: Personal data, Privacy, Data protection, GDPR, Semantic web, Policy languages, Intelligent agents
+keywords: Personal data, Privacy, Data protection, GDPR, Semantic Web, Policy languages, Intelligent agents
 
 cover: /assets/images/pubs/2020/timeline.png
 authors: # * for equal contribution # for corresponding author

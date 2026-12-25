@@ -5,14 +5,14 @@ selected: false
 pub: "4th Privacy & Personal Data Management Session (Privacy) co-located with the 4th Solid Symposium (SoSy)"
 # pub_pre: "Submitted to "
 # pub_post: 'Under review.'
-pub_last: ' <span class="badge rounded-pill badge-publication bg-warning text-dark">Workshop</span>'
+type: Workshop
 pub_date: "2026"
 
 abstract: >-
   This work examines the risks customers face due to opaque and potentially unfair Terms of Service (ToS), particularly in complex, decentralized environments such as Solid pods. It proposes an initial approach for automatically identifying contractual risks by analyzing potentially unfair ToS clauses that are difficult to verify or enforce.
 keywords: Terms of Service, Contractual Risk Detection
 
-cover: https://beatrizesteves.org/sosy2026-privacy/slides/elena.pdf
+cover: /assets/images/pubs/2026/elena.png
 authors: # * for equal contribution # for corresponding author
   - Elena Molino-Peña
   - Beatriz Esteves

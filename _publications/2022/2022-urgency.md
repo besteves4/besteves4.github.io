@@ -5,12 +5,12 @@ selected: false
 pub: "Advances in Mobile Computing and Multimedia Intelligence (MoMM)"
 # pub_pre: "Submitted to "
 # pub_post: 'Under review.'
-pub_last: ' <span class="badge rounded-pill badge-publication hero-badge">Conference</span>'
+type: Conference
 pub_date: "2022"
 
 abstract: >-
   This work defines <a href="https://w3id.org/apn#Urgency" target="_blank">urgency</a> in <a href="https://w3id.org/apn#x3-3-1-notification" target="_blank">push-notifications</a>, proposes an <a href="https://w3id.org/apn" target="_blank">ontology</a> for annotation of <a href="https://w3id.org/apn#Urgency" target="_blank">urgency</a>, and evaluates a variety of classification models tasked with distinguishing <a href="https://w3id.org/apn#Urgency" target="_blank">urgency</a> levels in <a href="https://w3id.org/apn#x3-3-1-notification" target="_blank">notification</a> text to help subscribers prioritize messages and assist marketers in timing campaigns effectively.
-keywords: Push-notification, Urgency, Semantic web, Multi-label text classification, Marketing
+keywords: Push-notification, Urgency, Semantic Web, Multi-label text classification, Marketing
 
 cover: https://empushy.github.io/momm22/images/results_exp_4.svg
 authors: # * for equal contribution # for corresponding author

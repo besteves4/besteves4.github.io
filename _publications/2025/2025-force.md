@@ -5,13 +5,13 @@ selected: false
 pub: "2nd NeXt-generation Data Governance workshop (NXDG) co-located with the 21st International Conference on Semantic Systems (SEMANTiCS)"
 # pub_pre: "Submitted to "
 # pub_post: 'Under review.'
-pub_last: ' <span class="badge rounded-pill badge-publication bg-warning text-dark">Workshop</span>'
+type: Workshop
 pub_date: "2025"
 
 abstract: >-
   This work introduces <a href="https://w3id.org/force" target="_blank">FORCE</a>, a framework and web-based playground designed to support the development, testing, and interpretation of <a href="https://www.w3.org/TR/odrl-model/" target="_blank">ODRL</a> usage control policies in decentralized data-sharing systems. By building on a rigorously tested <a href="https://w3id.org/force/evaluator" target="_blank">ODRL Evaluator</a>, FORCE helps address interoperability challenges and improves understanding of policy evaluation outcomes.
 
-keywords: Policy, ODRL, Usage Control
+keywords: Policies, ODRL, Usage control
 
 cover: /assets/images/pubs/2025/FORCE_logo.svg
 authors: # * for equal contribution # for corresponding author

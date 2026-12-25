@@ -1,0 +1,61 @@
+{%- comment -%}
+  Filter links for the keywords of a collection (talks.html, publications.html; used by assets/js/filter.js).
+  Lists every keyword used by at least `min` items, most used first, with the number of items.
+  Keywords are matched without regard to case ("Usage Control" and "usage control" are one topic); a topic is
+  written the first way that starts with a capital letter, in the oldest item that uses it.
+
+  {% include widgets/filter_topics.html items=site.talks min=2 %}
+{%- endcomment -%}
+{%- assign _slugs = "" | split: "" -%}
+{%- assign _names = "" | split: "" -%}
+{%- assign _oldest_first = include.items | sort: "date" -%}
+{%- for _item in _oldest_first -%}
+    {%- if _item.keywords.first -%}
+        {%- assign _keywords = _item.keywords -%}
+    {%- else -%}
+        {%- assign _keywords = _item.keywords | split: "," -%}
+    {%- endif -%}
+    {%- for _keyword in _keywords -%}
+        {%- assign _name = _keyword | strip -%}
+        {%- if _name != "" -%}
+            {%- assign _slug = _name | slugify -%}
+            {%- assign _slugs = _slugs | push: _slug -%}
+            {%- assign _names = _names | push: _name -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endfor -%}
+
+{%- assign _entries = "" | split: "" -%}
+{%- assign _unique = _slugs | uniq -%}
+{%- for _slug in _unique -%}
+    {%- assign _count = _slugs | where_exp: "s", "s == _slug" | size -%}
+    {%- if _count >= include.min -%}
+        {%- assign _name = "" -%}
+        {%- assign _fallback = "" -%}
+        {%- for _s in _slugs -%}
+            {%- if _s == _slug -%}
+                {%- assign _candidate = _names[forloop.index0] -%}
+                {%- if _fallback == "" -%}{%- assign _fallback = _candidate -%}{%- endif -%}
+                {%- assign _first = _candidate | slice: 0 -%}
+                {%- assign _first_upper = _first | upcase -%}
+                {%- if _first == _first_upper -%}{%- assign _name = _candidate -%}{%- break -%}{%- endif -%}
+            {%- endif -%}
+        {%- endfor -%}
+        {%- if _name == "" -%}
+            {%- assign _first = _fallback | slice: 0 | upcase -%}
+            {%- assign _rest = _fallback | slice: 1, 200 -%}
+            {%- assign _name = _first | append: _rest -%}
+        {%- endif -%}
+        {%- comment -%} "<999 minus count>|slug|name": sorting puts the most used topics first {%- endcomment -%}
+        {%- assign _rank = 999 | minus: _count | prepend: "000" | slice: -3, 3 -%}
+        {%- assign _entry = _rank | append: "|" | append: _slug | append: "|" | append: _name -%}
+        {%- assign _entries = _entries | push: _entry -%}
+    {%- endif -%}
+{%- endfor -%}
+{%- assign _entries = _entries | sort -%}
+
+{%- for _entry in _entries -%}
+    {%- assign _parts = _entry | split: "|" -%}
+    {%- assign _count = 999 | minus: _parts[0] %}
+<a class="filter-chip" href="?topic={{ _parts[1] }}" data-filter="topic" data-value="{{ _parts[1] }}">{{ _parts[2] }}<span class="filter-chip-count">{{ _count }}</span></a>
+{%- endfor -%}
